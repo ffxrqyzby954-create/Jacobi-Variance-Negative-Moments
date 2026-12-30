@@ -1,0 +1,202 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Negative moments in the Jacobi model]{Negative moments of the integrated conditional variance in the Jacobi model}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\subjclass[2020]{60J60, 60H10, 91G20}
+\keywords{Jacobi diffusion, stochastic volatility, conditional variance, negative moments, short-time estimates}
+\begin{document}
+\begin{abstract}
+The variance left after conditioning on the Brownian motion driving Jacobi volatility can vanish at an interior state or at the lower endpoint. We prove that its time integral has negative moments of every order, uniformly over initial states. The worst-case negative moment of order $r$ grows as $h^{-r}$, $h^{-2r}$ or $h^{-3r}$ on an interval of length $h$. Bounded test functions for the killed generator give the same upper bounds conditionally at stopping times. This proves the conjecture of Ackerer, Filipovi\'c and Pulido on the negative moments needed for density expansions.
+\end{abstract}
+\maketitle
+
+\section{The three short-time scales}
+Fix $0\le l<u<\infty$, $\kappa,\sigma>0$, $\theta\in(l,u]$ and $|\rho|\le1$. Write
+\[
+ d=(\sqrt u-\sqrt l)^2,\qquad a=\sqrt{lu},\qquad
+ Q(v)=\frac{(v-l)(u-v)}{d}.
+\]
+Let $W$ be Brownian motion and $V$ the $[l,u]$-valued solution of
+\[
+ \mathrm dV_t=\kappa(\theta-V_t)\dd t+\sigma\sqrt{Q(V_t)}\dd W_t,\qquad V_0=v\in[l,u].
+\]
+Existence and invariance of the interval follow from \cite[Theorem 2.1]{AFP}. Put
+\[
+ f(v)=v-\rho^2Q(v),\qquad C_t=\int_0^t f(V_s)\dd s .
+\]
+In the Jacobi price model the noise independent of $W$ has integrated variance $C_t$. To control the derivatives of the log-price density, Ackerer, Filipovi\'c and Pulido \cite[Theorem 3.1 and footnote 1]{AFP} require negative moments of order $1/2+k$ and conjecture their finiteness when $l=0$ or $\rho^2=1$.
+
+\begin{theorem}\label{thm}
+Define $p$ by the table
+\[
+\begin{array}{c|cc}
+ & \rho^2<1 & \rho^2=1\\ \hline
+ l>0 & 1 & 2\\
+ l=0 & 2 & 3
+\end{array}
+\]
+For every $r>0$ there are constants $0<c_r\le K_r<\infty$, depending only on $r$ and the model parameters, such that for $0<h\le1$,
+\begin{equation}\label{eq:power}
+ c_r h^{-pr}\ \le\ \sup_{v\in[l,u]}\E_v C_h^{-r}\ \le\ K_r h^{-pr}.
+\end{equation}
+For every bounded stopping time $\tau$ and every $h>0$,
+\[
+ \E\big[(C_{\tau+h}-C_\tau)^{-r}\mid\mathcal F_\tau\big]
+ \le K_r(h\wedge1)^{-pr}\qquad\text{almost surely}.
+\]
+\end{theorem}
+
+Two identities explain the change of scale.
+\begin{equation}\label{eq:f}
+ v-Q(v)=\frac{(v-a)^2}{d},\qquad
+ f(v)=(1-\rho^2)v+\rho^2\frac{(v-a)^2}{d}.
+\end{equation}
+At an interior zero the variance diffusion is locally nondegenerate. At zero the diffusion coefficient vanishes and the drift points into the interval. There $f$ vanishes quadratically under perfect correlation and linearly otherwise.
+
+\section{A bound for the conditional Laplace transform}
+Set $b(v)=\kappa(\theta-v)$, $A(v)=\sigma^2 Q(v)$ and $L=b\partial_v+\tfrac12 A\partial_v^2$.
+
+\begin{lemma}\label{lem}
+There are constants $c>0$ and $\lambda_0<\infty$ such that, for every $\lambda\ge\lambda_0$, a function $F\in C^2([l,u])$ satisfies
+\begin{equation}\label{eq:kill}
+ 1\le F\le 2,\qquad (L-\lambda f)F\le -c\lambda^{1/p}F
+ \quad\text{on }[l,u].
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $l>0$ and $\rho^2<1$, take $F=1$ and use $f\ge (1-\rho^2)l$. In the remaining cases put $q=\eps\lambda^{1/p}$ for a small constant $\eps>0$. We bound $(L-\lambda f)F/q$ above by a strictly negative constant. The bound $F\le2$ then gives \eqref{eq:kill}.
+
+\smallskip\noindent
+\emph{Interior zero.} Suppose $l>0$ and $\rho^2=1$. Let $y=\sqrt q(v-a)$ and $F=1+e^{-y^2}$. Differentiation yields
+\[
+ \frac{LF}{q}=e^{-y^2}\left[-2b(v)y/\sqrt q+A(v)(2y^2-1)\right].
+\]
+Since $A(a)>0$, there is $A_0>0$ such that $A(v)\ge A_0$ when $|y|\le1/2$ and $q$ is sufficiently large. Increasing $q$ if needed, the drift term in brackets is at most $A_0/4$ in absolute value. Hence $LF/q\le-e^{-1/4}A_0/4$ in this region. For $q\ge1$ the displayed expression is bounded above everywhere by a constant $M$ independent of $q$. When $|y|\ge1/2$,
+\[
+ \frac{\lambda f F}{q}\ge \frac{y^2}{d\eps^2}\ge \frac{1}{4d\eps^2}.
+\]
+Choose $\eps$ to make the last quantity at least $M+1$, then choose $\lambda_0$ to enforce the lower bounds on $q$.
+
+\smallskip\noindent
+\emph{Endpoint zero.} Suppose $l=0$. Now $A(v)\le\sigma^2v$. Take $y=qv$ and $F=1+e^{-y}$. We obtain
+\[
+ \frac{LF}{q}=e^{-y}[-b(v)+q A(v)/2]
+ \le e^{-y}\big[-\kappa\theta+\kappa y/q+\sigma^2 y/2\big].
+\]
+For $q\ge1$, choose $\eta>0$ so that $(\kappa+\sigma^2/2)\eta\le\kappa\theta/2$. On $0\le y\le\eta$ the right side is at most $-e^{-\eta}\kappa\theta/2$. It is bounded above for all $y\ge0$ by a constant $M_0$ independent of $q$. On $y\ge\eta$, \eqref{eq:f} gives
+\[
+ \frac{\lambda f F}{q}\ge
+ \begin{cases}
+ (1-\rho^2)\eta/\eps^2,&\rho^2<1,\\
+ \eta^2/(u\eps^3),&\rho^2=1 .
+ \end{cases}
+\]
+Choose $\eps$ so the applicable lower bound exceeds $M_0+1$ and then take $\lambda_0$ large. The inequalities include both endpoints of the state interval.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm}]
+By It\^o's formula and Lemma \ref{lem}, on the time interval from $\tau$ to $\tau+h$ the process
+\[
+ \exp\!\left(c\lambda^{1/p}(s-\tau)-\lambda(C_s-C_\tau)\right)F(V_s)
+\]
+has nonpositive drift. Its stochastic integral is square integrable for fixed $h,\lambda$ because the state interval is compact. The bounds on $F$ give
+\begin{equation}\label{eq:lap}
+ \E[e^{-\lambda(C_{\tau+h}-C_\tau)}\mid\mathcal F_\tau]
+ \le 2e^{-ch\lambda^{1/p}},\qquad \lambda\ge\lambda_0 .
+\end{equation}
+The additive constant in each test function keeps the terminal factor bounded below independently of $\lambda$. Multiply by $\lambda^{r-1}/\Gamma(r)$ and integrate, using the trivial bound $1$ below $\lambda_0$. Conditional Tonelli gives
+\[
+ \E[(C_{\tau+h}-C_\tau)^{-r}\mid\mathcal F_\tau]
+ \le \frac{\lambda_0^r}{r\Gamma(r)}
+     +\frac{2p\Gamma(pr)}{\Gamma(r)(ch)^{pr}}.
+\]
+Here the integral representation of $x^{-r}$ takes value $+\infty$ at zero, so positivity of the increment follows as well.
+
+For the matching lower bounds it suffices by Jensen's inequality to find an initial state with $\E_v C_h\le K h^p$. For $p=1$, $C_h\le uh$. At the interior zero start at $a$. Applying It\^o's formula to $(V_s-a)^2$ and using bounded coefficients gives $\E_a(V_s-a)^2\le K s$. Integrating \eqref{eq:f} gives the claim. When $l=0$ start at zero. Then
+\[
+ \E_0 V_s=\theta(1-e^{-\kappa s})\le\kappa\theta s,\qquad
+ \frac{\mathrm d}{\mathrm ds}\E_0 V_s^2
+ \le (2\kappa\theta+\sigma^2)\E_0 V_s .
+\]
+Thus $\E_0 V_s^2\le K s^2$. Use $f(v)\le v$ for $\rho^2<1$ and $f(v)=v^2/u$ for $\rho^2=1$.
+\end{proof}
+
+\section{Small values and several observation dates}
+For $p>1$ the bound \eqref{eq:lap} also gives a uniform lower-tail estimate on the scale $h^p$.
+
+\begin{corollary}
+Suppose $p>1$. There are constants $c_1,\eta>0$ such that for all $0<h\le1$, $0<y\le\eta$ and every bounded stopping time $\tau$,
+\[
+ \Pp(C_{\tau+h}-C_\tau\le h^p y\mid\mathcal F_\tau)
+ \le 2\exp\big(-c_1 y^{-1/(p-1)}\big).
+\]
+\end{corollary}
+\begin{proof}
+Apply the conditional Markov inequality in \eqref{eq:lap} with
+$\lambda=h^{-p}(c/(p y))^{p/(p-1)}$, which exceeds $\lambda_0$ for sufficiently small $\eta$. The exponent is
+$\lambda h^p y-ch\lambda^{1/p}=-(p-1)(c/p)^{p/(p-1)}y^{-1/(p-1)}$.
+\end{proof}
+
+The conditional form of Theorem \ref{thm} also allows the interval lengths in a product estimate to vary independently.
+\begin{corollary}
+For $0=t_0<t_1<\cdots<t_m$ and $r_j>0$,
+\[
+ \E\prod_{j=1}^m(C_{t_j}-C_{t_{j-1}})^{-r_j}\le\prod_{j=1}^m K_{r_j}\big((t_j-t_{j-1})\wedge1\big)^{-p r_j} .
+\]
+\end{corollary}
+\begin{proof}
+Apply the conditional estimate successively, starting with the last increment. This verifies the negative moment condition in \cite[Theorem 4.1]{AFP}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AFP} D. Ackerer, D. Filipovi\'c and S. Pulido,
+\emph{The Jacobi stochastic volatility model}, Finance Stoch. \textbf{22} (2018), 667--700.
+\href{https://arxiv.org/abs/1605.07099v4}{arXiv:1605.07099v4}.
+\end{thebibliography}
+\end{document}
